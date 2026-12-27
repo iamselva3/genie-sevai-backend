@@ -27,7 +27,15 @@ export async function runSeed(opts: { demoBookings?: boolean } = {}) {
   const cityBySlug = new Map(cities.map((c) => [c.slug, c]));
 
   const categories = await Category.insertMany(
-    CATEGORIES.map((c, i) => ({ name: c.name, slug: c.slug, icon: c.icon, tagline: c.tagline, description: c.description, sortOrder: i })),
+    CATEGORIES.map((c, i) => ({
+      name: c.name,
+      slug: c.slug,
+      icon: c.icon,
+      imageUrl: `https://images.genietn.in/sevai/categories/${c.slug}.jpg`,
+      tagline: c.tagline,
+      description: c.description,
+      sortOrder: i,
+    })),
   );
 
   const serviceDocs = CATEGORIES.flatMap((c, ci) =>
